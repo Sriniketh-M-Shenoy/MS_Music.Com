@@ -39,5 +39,35 @@ export const galleryContent = [
     url: picSingingMic,
     caption: "Performance Photo",
     category: "Behind the Scenes"
+  },
+  {
+    id: 1795540631093,
+    url: picSingingMic,
+    caption: "New Performance Photo",
+    category: "Concerts"
+  },
+  {
+    id: 1795540636810,
+    url: picSingingMic,
+    caption: "New Performance Photo",
+    category: "Concerts"
+  },
+  {
+    id: 1795540639465,
+    url: picSingingMic,
+    caption: "New Performance Photo",
+    category: "Concerts"
+  },
+  {
+    id: 1795540641597,
+    url: picSingingMic,
+    caption: "New Performance Photo",
+    category: "Concerts"
+  },
+  {
+    id: 1795540665210,
+    url: picSingingMic,
+    caption: "New Performance Photo",
+    category: "Concerts"
   }
 ];

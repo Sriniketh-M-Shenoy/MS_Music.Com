@@ -45,12 +45,12 @@ export const audioTracksContent = [
   },
   {
     id: 1794028203933,
-    title: "New Musical Composition",
+    title: "Malayalam Devotional music on Chottanikkara Amma",
     genre: "Devotional / Classical",
-    language: "Hindi",
+    language: "Malayalam",
     duration: "03:30",
     spotifyUrl: "",
-    audioUrl: "",
+    audioUrl: "/uploads/Srini_Mix_1795541253035.m4a",
     coverImage: picSingingMic
   }
 ];
