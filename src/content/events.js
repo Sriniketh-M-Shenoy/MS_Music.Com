@@ -1,18 +1,4 @@
-export const eventsContent = [
-  {
-    id: 1794154814505,
-    title: "T.D Temple Concert",
-    date: "2026-12-14",
-    formattedDate: "Dec 15, 2026",
-    time: "8:30 PM IST",
-    venue: "T.D. Temple",
-    city: "Kochi",
-    status: "Available",
-    category: "Carnatic Classical",
-    ticketed: false,
-    ticketUrl: ""
-  }
-];
+export const eventsContent = [];
 
 export const concertNotificationsConfig = {
   enabled: true,
