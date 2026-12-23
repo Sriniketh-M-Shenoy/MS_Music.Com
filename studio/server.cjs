@@ -1429,9 +1429,22 @@ const server = http.createServer(async (req, res) => {
 
         steps.push('Pushing to GitHub...');
         const pushCmd = getGitPushCommand();
-        execSync(pushCmd, { cwd: ROOT_DIR, env: { ...process.env, GIT_TERMINAL_PROMPT: '0' } });
+        const gitEnv = { ...process.env, GIT_TERMINAL_PROMPT: '0' };
         try {
-          execSync('git fetch origin main', { cwd: ROOT_DIR, env: { ...process.env, GIT_TERMINAL_PROMPT: '0' } });
+          execSync(pushCmd, { cwd: ROOT_DIR, env: gitEnv });
+        } catch (pushErr) {
+          const pushMsg = pushErr.message || '';
+          if (pushMsg.includes('non-fast-forward') || pushMsg.includes('fetch first') || pushMsg.includes('rejected')) {
+            steps.push('Remote has newer auto-sync commits; integrating remote changes...');
+            const pullCmd = getGitPullCommand().replace(/^git pull /, 'git pull --no-edit -X ours ');
+            execSync(pullCmd, { cwd: ROOT_DIR, env: gitEnv });
+            execSync(pushCmd, { cwd: ROOT_DIR, env: gitEnv });
+          } else {
+            throw pushErr;
+          }
+        }
+        try {
+          execSync('git fetch origin main', { cwd: ROOT_DIR, env: gitEnv });
         } catch (fErr) {}
 
         steps.push('Deploying live website...');
@@ -1446,11 +1459,12 @@ const server = http.createServer(async (req, res) => {
         res.writeHead(200, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ success: true, steps, message: 'Published live to website successfully!' }));
       } catch (err) {
-        console.error('Publishing error:', err.message);
+        const safeMessage = (err.message || 'Unknown publishing error').replace(/https:\/\/[^@\s]+@/g, 'https://***@');
+        console.error('Publishing error:', safeMessage);
         res.writeHead(500, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({
           success: false,
-          error: err.message,
+          error: safeMessage,
           steps
         }));
       }
