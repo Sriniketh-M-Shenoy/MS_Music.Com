@@ -1,18 +1,5 @@
 export const eventsContent = [
   {
-    id: 1794154814505,
-    title: "T.D Temple Concert",
-    date: "2026-12-12",
-    formattedDate: "DEC 12, 2026",
-    time: "8:30 PM IST",
-    venue: "T.D. Temple",
-    city: "Kochi",
-    status: "Available",
-    category: "Carnatic Classical",
-    ticketed: false,
-    ticketUrl: ""
-  },
-  {
     id: 1795105585428,
     title: "Concert with Pandt. Venkatesh Kumar @ parappanangadi Near Calicut",
     date: "2026-12-24",
